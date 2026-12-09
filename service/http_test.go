@@ -312,7 +312,9 @@ func TestServeForceClosesAfterShutdownTimeout(t *testing.T) {
 		t.Error("cleanup did not run after forced connection closure")
 	}
 	close(releaseRequest)
-	<-requestResult
+	if err := <-requestResult; err == nil {
+		t.Error("request succeeded, want an error from the force-closed connection")
+	}
 }
 
 // TestServeReturnsAfterExternalShutdown verifies that another owner calling
