@@ -77,11 +77,22 @@ make run-example
 ```
 
 `make check` verifies formatting, runs pinned repo-local golangci-lint (including
-explicit `govet`), and executes the test suite
+explicit `govet` and `gosec`), and executes the test suite
 with the race detector. Tests use the version of `gotestsum` pinned in
 [`tools/go.mod`](./tools/go.mod) and force colored, test-name-oriented output.
 The pinned version always runs through `go run`, regardless of binaries on PATH.
 The suite enforces at least 95% total statement coverage.
+
+`make vulncheck` runs the `govulncheck` version pinned in
+[`versions.yaml`](./versions.yaml) against the module graph and the standard
+library of the installed Go toolchain (`GOTOOLCHAIN=local`). It warns when that
+toolchain differs from the catalog's `GO_VERSION`, because the standard library
+result then differs from CI. It needs network access for the tool and the
+vulnerability database, so `make check` leaves it out. The `Security` workflow
+runs it on pull requests and `main` as a warning, and as a failing gate on
+manual or scheduled runs. Release Please runs it first and opens or updates no
+release while it fails. Scheduled runs ping the Healthchecks
+URL in the `SECURITY_SCAN_HEALTHCHECK_URL` secret when it is set.
 
 Real PostgreSQL integration and HTTP lifecycle tests live in
 [`integration`](./integration), isolated from library dependencies. Run

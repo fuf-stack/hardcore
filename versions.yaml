@@ -14,6 +14,12 @@ variables:
   # renovate: datasource=github-releases depName=golangci/golangci-lint
   GOLANGCI_LINT_TAG: "v2.15.0"
 
+  # Vulnerability scanner used by make vulncheck and the security workflow.
+  # It checks the module graph and the standard library of GO_VERSION.
+  # releases: https://github.com/golang/vuln/tags
+  # renovate: datasource=go depName=golang.org/x/vuln
+  GOVULNCHECK_VERSION: "v1.10.0"
+
   # Go toolchain used by CI jobs.
   # releases: https://go.dev/doc/devel/release
   # renovate: datasource=golang-version depName=go versioning=go
