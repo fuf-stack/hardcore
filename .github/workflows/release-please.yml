@@ -12,7 +12,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # No release while a reachable known vulnerability is open.
+  govulncheck:
+    uses: ./.github/workflows/security.yml
+    with:
+      gate: true
+
   release-please:
+    needs: govulncheck
     runs-on: ubuntu-24.04
     permissions:
       contents: write

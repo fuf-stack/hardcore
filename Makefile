@@ -1,5 +1,6 @@
 .PHONY: default build check fmt fmt-check install lint lint-staged run-example \
-        setup setup-go-tools setup-lint test test-e2e test-integration test-race
+        setup setup-go-tools setup-lint test test-e2e test-integration test-race \
+        vulncheck
 
 GO ?= go
 .DEFAULT_GOAL := default
@@ -65,3 +66,7 @@ test-integration:
 # Preserve the explicit race-test target used by existing workflows.
 test-race:
 	./scripts/test.sh
+
+# Report known reachable vulnerabilities with pinned govulncheck; needs network.
+vulncheck:
+	bash scripts/vulncheck.sh

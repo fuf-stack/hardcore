@@ -1,0 +1,50 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  # Release Please calls this workflow with gate: true before it releases, so
+  # a known vulnerability stops the release instead of being reported after it.
+  workflow_call:
+    inputs:
+      gate:
+        description: Fail on findings instead of warning.
+        type: boolean
+        default: false
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Not github.workflow: in a called workflow that is the caller's name, and the
+# shared group would make the call wait for its own caller.
+concurrency:
+  group: security-${{ github.ref }}-${{ inputs.gate && 'gate' || github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  govulncheck:
+    name: Known vulnerabilities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Warn on pull requests and main, so a newly published CVE does not block
+    # unrelated changes; fail before releases and on manual runs.
+    continue-on-error: ${{ !inputs.gate && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read versions.yaml
+        id: pins
+        run: echo "go=$(bash scripts/version.sh GO_VERSION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ steps.pins.outputs.go }}
+          cache: true
+          cache-dependency-path: go.sum
+      # Scans the module graph and the standard library of GO_VERSION with the
+      # pinned GOVULNCHECK_VERSION; source mode reports only reachable symbols.
+      - name: Run govulncheck
+        run: make vulncheck
