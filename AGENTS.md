@@ -65,9 +65,13 @@ request and update `docs/architecture.md` in the same change.
 - Keep total statement coverage at or above the threshold enforced by
   `scripts/test.sh`; do not exclude packages or production files to raise it.
 - Do not weaken tests or checks merely to make a change pass.
-- `make lint` includes gosec. Fix findings; silence a false positive or accepted
-  risk on its line only, with `//nolint:gosec // G<rule>: reason`. Never disable
-  gosec or exclude production paths.
+- `make lint` includes gosec. `.golangci.yml` excludes three rules for the whole
+  repo: G104 (unchecked errors, which errcheck already reports), G115 (integer
+  conversions, reported even after a bounds check) and G304 (file paths from
+  variables, which tools open on their caller's behalf). Fix every other
+  finding, or silence a false positive or accepted risk on its line only, with
+  `//nolint:gosec // G<rule>: reason`. Never disable gosec or exclude production
+  paths.
 - Run `make vulncheck` (needs network) after dependency or Go version changes.
   Release Please runs the `Security` workflow as a gate and releases nothing
   while it finds a reachable known vulnerability; fix it by updating the module

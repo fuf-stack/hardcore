@@ -90,9 +90,8 @@ toolchain differs from the catalog's `GO_VERSION`, because the standard library
 result then differs from CI. It needs network access for the tool and the
 vulnerability database, so `make check` leaves it out. The `Security` workflow
 runs it on pull requests and `main` as a warning, and as a failing gate on
-manual or scheduled runs. Release Please runs it first and opens or updates no
-release while it fails. Scheduled runs ping the Healthchecks
-URL in the `SECURITY_SCAN_HEALTHCHECK_URL` secret when it is set.
+manual runs. Release Please runs it first and opens or updates no release
+while it fails.
 
 Real PostgreSQL integration and HTTP lifecycle tests live in
 [`integration`](./integration), isolated from library dependencies. Run

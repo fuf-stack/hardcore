@@ -1,7 +1,5 @@
 name: Security
 
-# The nightly security scan (schedule: cron) is configured separately; the
-# Healthchecks ping below only runs for scheduled runs.
 on:
   pull_request:
   push:
@@ -32,7 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     # Warn on pull requests and main, so a newly published CVE does not block
-    # unrelated changes; fail before releases and on manual and scheduled runs.
+    # unrelated changes; fail before releases and on manual runs.
     continue-on-error: ${{ !inputs.gate && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,9 +48,3 @@ jobs:
       # pinned GOVULNCHECK_VERSION; source mode reports only reachable symbols.
       - name: Run govulncheck
         run: make vulncheck
-      - name: Ping Healthchecks
-        if: always() && github.event_name == 'schedule' && env.HEALTHCHECK_URL != ''
-        env:
-          HEALTHCHECK_URL: ${{ secrets.SECURITY_SCAN_HEALTHCHECK_URL }}
-          HEALTHCHECK_SUFFIX: ${{ job.status != 'success' && '/fail' || '' }}
-        run: curl -fsS -m 10 --retry 5 -o /dev/null "${HEALTHCHECK_URL}${HEALTHCHECK_SUFFIX}"
