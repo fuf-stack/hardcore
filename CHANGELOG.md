@@ -15,6 +15,16 @@
 
 * require Go 1.27 and migrate health serialization to JSON v2 ([cd31f99](https://github.com/fuf-stack/hardcore/commit/cd31f99b5a074d7763b4826b6b64f2db66d2ea85))
 
+## [1.5.2](https://github.com/fuf-stack/hardcore/compare/v1.5.1...v1.5.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/conventionalcommit/commitlint to v0.13.0 ([#47](https://github.com/fuf-stack/hardcore/issues/47)) ([d7abf4e](https://github.com/fuf-stack/hardcore/commit/d7abf4ec9cc3ebfb158434d4dcb4acf4cd2d6722))
+* **deps:** update module github.com/go-sql-driver/mysql to v1.10.2 ([38629c7](https://github.com/fuf-stack/hardcore/commit/38629c743a86b418f47347e6bc1ec8611199d6c8))
+* **deps:** update module github.com/go-sql-driver/mysql to v1.10.2 ([ccf3adf](https://github.com/fuf-stack/hardcore/commit/ccf3adfd6858e82815222becd972669a3a13faf8))
+* **deps:** update module github.com/go-sql-driver/mysql to v1.11.0 ([#51](https://github.com/fuf-stack/hardcore/issues/51)) ([7286f1e](https://github.com/fuf-stack/hardcore/commit/7286f1e2ad6b43c1c93e7e8bba3a6fe129a4b0cc))
+
 ## [1.5.1](https://github.com/fuf-stack/hardcore/compare/v1.5.0...v1.5.1) (2026-11-27)
 
 
