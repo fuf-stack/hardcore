@@ -22,4 +22,4 @@ variables:
   # PostgreSQL image tag used by local and CI integration tests.
   # releases: https://www.postgresql.org/docs/release/
   # renovate: datasource=docker depName=postgres versioning=docker
-  POSTGRES_TAG: "18"
+  POSTGRES_TAG: "19"
