@@ -27,7 +27,7 @@ concurrency:
 jobs:
   govulncheck:
     name: Known vulnerabilities
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     # Warn on pull requests and main, so a newly published CVE does not block
     # unrelated changes; fail before releases and on manual runs.
